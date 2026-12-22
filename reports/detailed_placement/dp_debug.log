@@ -1,0 +1,45 @@
+OpenROAD 26Q4-4490-g51b519df38 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== DETAILED PLACEMENT ==========
+[INFO DPL-0006] Core area: 35310.12 um^2
+[INFO DPL-0007] Movable instances area: 14172.34 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 40.1%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 1949 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |        411 |       149 |       262
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 0.02s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                2032
+total displacement       5279.1 u
+average displacement        2.7 u
+max displacement            8.3 u
+original HPWL           28446.4 u
+legalized HPWL          32160.7 u
+delta HPWL                   13 %
+
+========== CHECKING PLACEMENT ==========
+CHECK_RETURN=<>
+Placement legality check failed
+    while executing
+"error "Placement legality check failed""
+    invoked from within
+"if {$violations != 0} {
+    error "Placement legality check failed"
+}"
+    (file "scripts/dp_debug.tcl" line 32)

@@ -1,0 +1,136 @@
+OpenROAD 26Q4-4490-g51b519df38 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== DETAILED PLACEMENT ==========
+[INFO DPL-0006] Core area: 35310.12 um^2
+[INFO DPL-0007] Movable instances area: 14172.34 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 40.1%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 1949 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |        411 |       149 |       262
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 0.01s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                2032
+total displacement       5279.1 u
+average displacement        2.7 u
+max displacement            8.3 u
+original HPWL           28446.4 u
+legalized HPWL          32160.7 u
+delta HPWL                   13 %
+
+========== CHECKING PLACEMENT ==========
+PLACEMENT LEGALITY PASSED
+========== SAVING DESIGN ==========
+========== DESIGN AREA ==========
+Design area 14172 um^2 40% utilization.
+========== PARASITIC ESTIMATION ==========
+========== SETUP TIMING ==========
+Startpoint: b[2] (input port clocked by clk)
+Endpoint: _3818_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   2.0000    2.0000 v input external delay
+   0.0000    2.0000 v b[2] (in)
+   0.2650    2.2650 v _2515_/X (sky130_fd_sc_hd__and3_1)
+   0.3046    2.5696 ^ _2604_/Y (sky130_fd_sc_hd__nor2_1)
+   2.6812    5.2509 ^ _2762_/X (sky130_fd_sc_hd__xor2_1)
+   0.3884    5.6392 v _2769_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.4437    6.0830 ^ _2771_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.2511    6.3341 ^ _2773_/X (sky130_fd_sc_hd__xor2_1)
+   0.2257    6.5598 ^ _2775_/X (sky130_fd_sc_hd__xor2_1)
+   0.1912    6.7510 ^ _2795_/X (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+   0.0774    6.8284 v _2797_/Y (sky130_fd_sc_hd__nand2_1)
+   0.1597    6.9880 v _2798_/X (sky130_fd_sc_hd__xor2_1)
+   0.2457    7.2338 ^ _2812_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.2823    7.5161 v _2813_/X (sky130_fd_sc_hd__xor3_1)
+   0.1105    7.6266 ^ _2815_/Y (sky130_fd_sc_hd__nand3_1)
+   0.1939    7.8205 ^ _2816_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.1851    8.0056 v _2822_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.5453    8.5509 ^ _2973_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.2537    8.8046 v _3110_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.4434    9.2480 v _3239_/X (sky130_fd_sc_hd__o311a_1)
+   0.4596    9.7076 ^ _3354_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.2841    9.9917 v _3457_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.4406   10.4323 ^ _3570_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.1692   10.6015 v _3574_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.2320   10.8335 v _3604_/X (sky130_fd_sc_hd__o21a_1)
+   0.3879   11.2213 v _3633_/X (sky130_fd_sc_hd__maj3_1)
+   0.4013   11.6227 v _3662_/X (sky130_fd_sc_hd__maj3_1)
+   0.4158   12.0384 v _3693_/X (sky130_fd_sc_hd__maj3_1)
+   0.2640   12.3024 ^ _3755_/Y (sky130_fd_sc_hd__a211oi_1)
+   0.1175   12.4199 v _3775_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.1530   12.5730 ^ _3778_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.0001   12.5730 ^ _3818_/D (sky130_fd_sc_hd__dfxtp_1)
+            12.5730   data arrival time
+
+  20.0000   20.0000   clock clk (rise edge)
+   0.0000   20.0000   clock network delay (ideal)
+  -0.2000   19.8000   clock uncertainty
+   0.0000   19.8000   clock reconvergence pessimism
+            19.8000 ^ _3818_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.0823   19.7177   library setup time
+            19.7177   data required time
+-------------------------------------------------------------
+            19.7177   data required time
+           -12.5730   data arrival time
+-------------------------------------------------------------
+             7.1447   slack (MET)
+
+
+========== HOLD TIMING ==========
+Startpoint: _3784_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: result[5] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _3784_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.3662    0.3662 v _3784_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.0011    0.3673 v result[5] (out)
+             0.3673   data arrival time
+
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.1000    0.1000   clock uncertainty
+   0.0000    0.1000   clock reconvergence pessimism
+   0.2000    0.3000   output external delay
+             0.3000   data required time
+-------------------------------------------------------------
+             0.3000   data required time
+            -0.3673   data arrival time
+-------------------------------------------------------------
+             0.0673   slack (MET)
+
+
+========== SETUP SLACK ==========
+worst slack max 7.14
+========== HOLD SLACK ==========
+worst slack min 0.07
+========== SETUP TNS ==========
+tns max 0.00
+========== HOLD TNS ==========
+tns min 0.00
+========== DETAILED PLACEMENT COMPLETE ==========
