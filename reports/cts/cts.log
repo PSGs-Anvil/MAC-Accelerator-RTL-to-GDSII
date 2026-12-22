@@ -1,0 +1,210 @@
+OpenROAD 26Q4-4490-g51b519df38 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== PRE-CTS PARASITICS ==========
+========== CLOCK TREE SYNTHESIS ==========
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_2
+                    sky130_fd_sc_hd__clkbuf_4
+                    sky130_fd_sc_hd__clkbuf_8
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_8.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 40 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 3 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 40.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0023]  Original sink region: [(81685, 74860), (185645, 191700)].
+[INFO CTS-0024]  Normalized sink region: [(6.00625, 5.50441), (13.6504, 14.0956)].
+[INFO CTS-0025]     Width:  7.6441.
+[INFO CTS-0026]     Height: 8.5912.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 20
+    Sub-region size: 7.6441 X 4.2956
+[INFO CTS-0034]     Segment length (rounded): 2.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 10
+    Sub-region size: 3.8221 X 4.2956
+[INFO CTS-0034]     Segment length (rounded): 2.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (2107.390 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 40.
+[INFO CTS-0018]     Created 5 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 2.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 2.
+[INFO CTS-0015]     Created 5 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 8:1, 9:1, 10:1, 13:1..
+[INFO CTS-0017]     Max level of the clock tree: 2.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 43
+[INFO CTS-0100]  Leaf buffers 0
+[INFO CTS-0101]  Average sink wire length 173.84 um
+[INFO CTS-0102]  Path depth 2 - 2
+[INFO CTS-0207]  Dummy loads inserted 3
+[INFO CTS-0500] Runtime: 0.61s
+========== CLOCK TREE REPORT ==========
+Total number of Clock Roots: 1.
+Total number of Buffers Inserted: 5.
+Total number of Clock Subnets: 5.
+Total number of Sinks: 40.
+Cells used:
+  sky130_fd_sc_hd__clkbuf_8: 5
+Dummys used:
+  sky130_fd_sc_hd__bufinv_16: 1
+  sky130_fd_sc_hd__clkinv_2: 1
+  sky130_fd_sc_hd__clkinvlp_4: 1
+========== CONNECTING POWER ==========
+========== LEGALIZING CLOCK BUFFERS ==========
+[INFO DPL-0006] Core area: 35310.12 um^2
+[INFO DPL-0007] Movable instances area: 14283.70 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 40.5%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 1957 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |          6 |         2 |         4
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 0.01s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                 271
+total displacement         38.7 u
+average displacement        0.0 u
+max displacement            8.1 u
+original HPWL           32515.1 u
+legalized HPWL          32520.5 u
+delta HPWL                    0 %
+
+========== SAVING CTS DATABASE ==========
+========== PROPAGATING CLOCK ==========
+========== CLOCK SKEW ==========
+Clock clk
+   0.33 source latency _3781_/CLK ^
+  -0.32 target latency _3784_/CLK ^
+   0.20 clock uncertainty
+   0.00 CRPR
+--------------
+   0.21 setup skew
+
+========== POST CTS SETUP ==========
+Startpoint: b[2] (input port clocked by clk)
+Endpoint: _3818_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   2.0000    2.0000 v input external delay
+   0.0000    2.0000 v b[2] (in)
+   0.2650    2.2650 v _2515_/X (sky130_fd_sc_hd__and3_1)
+   0.3046    2.5696 ^ _2604_/Y (sky130_fd_sc_hd__nor2_1)
+   2.6812    5.2509 ^ _2762_/X (sky130_fd_sc_hd__xor2_1)
+   0.3884    5.6393 v _2769_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.4437    6.0830 ^ _2771_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.2511    6.3342 ^ _2773_/X (sky130_fd_sc_hd__xor2_1)
+   0.2257    6.5598 ^ _2775_/X (sky130_fd_sc_hd__xor2_1)
+   0.1912    6.7510 ^ _2795_/X (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+   0.0774    6.8284 v _2797_/Y (sky130_fd_sc_hd__nand2_1)
+   0.1597    6.9881 v _2798_/X (sky130_fd_sc_hd__xor2_1)
+   0.2457    7.2338 ^ _2812_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.2823    7.5161 v _2813_/X (sky130_fd_sc_hd__xor3_1)
+   0.1105    7.6266 ^ _2815_/Y (sky130_fd_sc_hd__nand3_1)
+   0.1939    7.8205 ^ _2816_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.1851    8.0056 v _2822_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.5453    8.5509 ^ _2973_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.2537    8.8046 v _3110_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.4434    9.2480 v _3239_/X (sky130_fd_sc_hd__o311a_1)
+   0.4596    9.7076 ^ _3354_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.2841    9.9917 v _3457_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.4406   10.4323 ^ _3570_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.1692   10.6015 v _3574_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.2320   10.8335 v _3604_/X (sky130_fd_sc_hd__o21a_1)
+   0.3879   11.2213 v _3633_/X (sky130_fd_sc_hd__maj3_1)
+   0.4013   11.6227 v _3662_/X (sky130_fd_sc_hd__maj3_1)
+   0.4158   12.0384 v _3693_/X (sky130_fd_sc_hd__maj3_1)
+   0.2640   12.3025 ^ _3755_/Y (sky130_fd_sc_hd__a211oi_1)
+   0.1175   12.4199 v _3775_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.1530   12.5730 ^ _3778_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.0001   12.5730 ^ _3818_/D (sky130_fd_sc_hd__dfxtp_1)
+            12.5730   data arrival time
+
+  20.0000   20.0000   clock clk (rise edge)
+   0.0000   20.0000   clock source latency
+   0.0000   20.0000 ^ clk (in)
+   0.1485   20.1485 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1733   20.3218 ^ clkbuf_2_3__f_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.0022   20.3239 ^ _3818_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.2000   20.1239   clock uncertainty
+   0.0000   20.1239   clock reconvergence pessimism
+  -0.0704   20.0535   library setup time
+            20.0535   data required time
+-------------------------------------------------------------
+            20.0535   data required time
+           -12.5730   data arrival time
+-------------------------------------------------------------
+             7.4805   slack (MET)
+
+
+========== POST CTS HOLD ==========
+Startpoint: en (input port clocked by clk)
+Endpoint: _3809_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   0.2000    0.2000 ^ input external delay
+   0.0000    0.2000 ^ en (in)
+   0.0734    0.2734 v _3502_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.0001    0.2735 v _3809_/D (sky130_fd_sc_hd__dfxtp_1)
+             0.2735   data arrival time
+
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk (in)
+   0.1485    0.1485 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1733    0.3218 ^ clkbuf_2_3__f_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.0015    0.3232 ^ _3809_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.1000    0.4232   clock uncertainty
+   0.0000    0.4232   clock reconvergence pessimism
+  -0.0415    0.3817   library hold time
+             0.3817   data required time
+-------------------------------------------------------------
+             0.3817   data required time
+            -0.2735   data arrival time
+-------------------------------------------------------------
+            -0.1083   slack (VIOLATED)
+
+
+========== WORST SETUP SLACK ==========
+worst slack max 7.48
+========== WORST HOLD SLACK ==========
+worst slack min -0.11
+========== SETUP TNS ==========
+tns max 0.00
+========== HOLD TNS ==========
+tns min -3.45
+========== DESIGN AREA ==========
+Design area 14284 um^2 40% utilization.
+========== CTS COMPLETE ==========
