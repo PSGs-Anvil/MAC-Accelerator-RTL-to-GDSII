@@ -1,0 +1,21 @@
+OpenROAD 26Q4-4490-g51b519df38 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== ROUTING COMPLETENESS ==========
+========== CHECKING EXTRACTION RULES ==========
+========== DEFINING RC CORNER ==========
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+========== EXTRACTING PARASITICS ==========
+[INFO RCX-0435] Reading extraction model file /OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation mac (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 7359 rc segments
+[INFO RCX-0439] Coupling Cap extraction mac ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 53% of 13332 wires extracted
+[INFO RCX-0442] 100% of 13332 wires extracted
+[INFO RCX-0045] Extract 1995 nets, 9354 rsegs, 9354 caps, 13785 ccs
+========== WRITING SPEF ==========
+[INFO RCX-0443] 1995 nets finished
+========== EXTRACTION COMPLETE ==========
