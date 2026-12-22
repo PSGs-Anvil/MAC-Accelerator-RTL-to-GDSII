@@ -1,0 +1,181 @@
+OpenROAD 26Q4-4490-g51b519df38 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== ROUTING CONFIGURATION ==========
+========== GLOBAL ROUTING ==========
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 1410
+[INFO GRT-0019] Found 6 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 62
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal      12547          9664          22.98%
+met2       Vertical        10257          7908          22.90%
+met3       Horizontal       7499          5877          21.63%
+met4       Vertical         5115          3921          23.34%
+met5       Horizontal       1215           810          33.33%
+---------------------------------------------------------------
+
+[INFO GRT-0197] Via related to pin nodes: 9516
+[INFO GRT-0198] Via related Steiner nodes: 104
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 11711
+[INFO GRT-0112] Final usage 3D: 40680
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Congestion
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1              9664          2679           27.72%             0 /  0 /  0
+met2              7908          2536           32.07%             0 /  0 /  0
+met3              5877           201            3.42%             0 /  0 /  0
+met4              3921           131            3.34%             0 /  0 /  0
+met5               810             0            0.00%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total            28180          5547           19.68%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 62341 um
+[INFO GRT-0014] Routed nets: 1995
+[INFO GRT-0303] Global routing runtime = 00:00:00, cpu time = 00:00:00
+========== SAVING GLOBAL ROUTING ==========
+========== ROUTING WIRELENGTH ==========
+[INFO GRT-0278] Global route wire length by layer:
+Layer    Wire length  Percentage
+--------------------------------
+met1    18485.10um    48%
+met2    17498.40um    46%
+met3     1179.90um     3%
+met4      655.50um     1%
+--------------------------------
+========== ESTIMATING ROUTED PARASITICS ==========
+========== POST GLOBAL ROUTING SETUP ==========
+Startpoint: b[2] (input port clocked by clk)
+Endpoint: _3818_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   2.0000    2.0000 v input external delay
+   0.0000    2.0000 v b[2] (in)
+   0.2808    2.2808 v _2515_/X (sky130_fd_sc_hd__and3_1)
+   0.3202    2.6010 ^ _2604_/Y (sky130_fd_sc_hd__nor2_1)
+   3.0270    5.6279 ^ _2762_/X (sky130_fd_sc_hd__xor2_1)
+   0.4526    6.0806 v _2769_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.5131    6.5937 ^ _2771_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.2585    6.8522 ^ _2773_/X (sky130_fd_sc_hd__xor2_1)
+   0.2469    7.0991 ^ _2775_/X (sky130_fd_sc_hd__xor2_1)
+   0.2007    7.2998 ^ _2795_/X (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+   0.0786    7.3784 v _2797_/Y (sky130_fd_sc_hd__nand2_1)
+   0.1612    7.5396 v _2798_/X (sky130_fd_sc_hd__xor2_1)
+   0.2615    7.8011 ^ _2812_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.2948    8.0959 v _2813_/X (sky130_fd_sc_hd__xor3_1)
+   0.1223    8.2182 ^ _2815_/Y (sky130_fd_sc_hd__nand3_1)
+   0.2006    8.4188 ^ _2816_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.1977    8.6165 v _2822_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.5927    9.2092 ^ _2973_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.2920    9.5012 v _3110_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.4584    9.9596 v _3239_/X (sky130_fd_sc_hd__o311a_1)
+   0.4814   10.4410 ^ _3354_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.3063   10.7474 v _3457_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.5041   11.2515 ^ _3570_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.1861   11.4376 v _3574_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.2392   11.6768 v _3604_/X (sky130_fd_sc_hd__o21a_1)
+   0.3907   12.0675 v _3633_/X (sky130_fd_sc_hd__maj3_1)
+   0.4040   12.4715 v _3662_/X (sky130_fd_sc_hd__maj3_1)
+   0.4219   12.8933 v _3693_/X (sky130_fd_sc_hd__maj3_1)
+   0.2656   13.1589 ^ _3755_/Y (sky130_fd_sc_hd__a211oi_1)
+   0.1182   13.2771 v _3775_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.1519   13.4290 ^ _3778_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.0001   13.4291 ^ _3818_/D (sky130_fd_sc_hd__dfxtp_1)
+            13.4291   data arrival time
+
+  20.0000   20.0000   clock clk (rise edge)
+   0.0000   20.0000   clock source latency
+   0.0000   20.0000 ^ clk (in)
+   0.1465   20.1465 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1771   20.3236 ^ clkbuf_2_3__f_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.0025   20.3261 ^ _3818_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.2000   20.1261   clock uncertainty
+   0.0000   20.1261   clock reconvergence pessimism
+  -0.0709   20.0552   library setup time
+            20.0552   data required time
+-------------------------------------------------------------
+            20.0552   data required time
+           -13.4291   data arrival time
+-------------------------------------------------------------
+             6.6262   slack (MET)
+
+
+========== POST GLOBAL ROUTING HOLD ==========
+Startpoint: en (input port clocked by clk)
+Endpoint: _3800_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   0.2000    0.2000 ^ input external delay
+   0.0000    0.2000 ^ en (in)
+   0.1022    0.3022 v _2970_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.1284    0.4306 ^ _2971_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.0001    0.4307 ^ _3800_/D (sky130_fd_sc_hd__dfxtp_1)
+             0.4307   data arrival time
+
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk (in)
+   0.1465    0.1465 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1929    0.3394 ^ clkbuf_2_0__f_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.0013    0.3406 ^ _3800_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.1000    0.4406   clock uncertainty
+   0.0000    0.4406   clock reconvergence pessimism
+  -0.0302    0.4104   library hold time
+             0.4104   data required time
+-------------------------------------------------------------
+             0.4104   data required time
+            -0.4307   data arrival time
+-------------------------------------------------------------
+             0.0202   slack (MET)
+
+
+========== SETUP SLACK ==========
+worst slack max 6.63
+========== HOLD SLACK ==========
+worst slack min 0.02
+========== SETUP TNS ==========
+tns max 0.00
+========== HOLD TNS ==========
+tns min 0.00
+========== CLOCK SKEW ==========
+Clock clk
+   0.34 source latency _3791_/CLK ^
+  -0.33 target latency _3812_/CLK ^
+   0.20 clock uncertainty
+   0.00 CRPR
+--------------
+   0.22 setup skew
+
+========== DESIGN AREA ==========
+Design area 14344 um^2 41% utilization.
+========== GLOBAL ROUTING COMPLETE ==========
