@@ -1,0 +1,5 @@
+# Provenance and third-party material
+
+Parthsarthi Ghosh performed this educational implementation with AI assistance for scripts, debugging and documentation. Source, simulation data, implementation checkpoints and reports come from the archived MAC-Accelerator working directory. The screenshots are crops of the original right-hand tool windows. The session evidence retains technical commands and observations, including failed attempts. Repeated site warnings and terminal prompts have been condensed. The saved reports and final scripts take precedence over the transcript.
+
+The [SKY130 high-density library](https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd) supplies the standard-cell views, including the TT Liberty data and standard-cell geometry in the GDSII. See the [upstream Apache 2.0 license](SKY130-LICENSE.txt). The KLayout technology setup is adapted from [OpenROAD Flow Scripts](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/master/flow/platforms/sky130hd) with container LEF paths. See the [ORFS license](ORFS-LICENSE.txt). These notices concern the upstream material and do not grant a separate project-wide license.

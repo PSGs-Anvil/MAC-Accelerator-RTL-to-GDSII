@@ -1,0 +1,9 @@
+stage,clock_period_ns,setup_slack_ns,hold_slack_ns,setup_tns_ns,hold_tns_ns
+mapped,20,8.8382,0.0543,0,0
+mapped_stress,10,-1.1618,0.0543,-3.94,0
+global_placement,20,7.2049,0.0670,0,0
+detailed_placement,20,7.1447,0.0673,0,0
+cts,20,7.4805,-0.1083,0,-3.45
+repair,20,7.4805,0.0319,0,0
+global_route,20,6.6262,0.0202,0,0
+extracted,20,7.0841,0.0472,0,0
