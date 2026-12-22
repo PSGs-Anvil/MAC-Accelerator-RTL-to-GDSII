@@ -1,0 +1,9 @@
+* -text
+*.odb binary
+*.gds binary
+*.png binary
+*.vcd linguist-generated=true
+*.lib linguist-vendored=true
+reports/** linguist-generated=true
+results/** linguist-generated=true
+sim/mac_sim linguist-generated=true
