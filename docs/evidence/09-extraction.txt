@@ -1,0 +1,479 @@
+Components of this program may be licensed under more restrictive licenses which must be honored.
+$ ls -lh /OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules
+lrwxrwxrwx 1 root root 30 Dec 17 20:59 /OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules -> ../sky130hs/rcx_patterns.rules
+$ head -20 /OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules
+Extraction Rules for OpenRCX
+
+DIAGMODEL ON
+
+LayerCount 6
+DensityRate 1  0
+
+DensityModel 0
+
+Metal 1 RESOVER
+WIDTH Table 1 entries:  0.17
+
+Metal 1 RESOVER 0
+DIST count 55 width 0.17
+0 0 0 0.0681705
+0 0.31 0 0.0681705
+0 0.48 0 0.0681705
+0 0.705 0 0.0681705
+0 0.79 0 0.0681705
+0 0.96 0 0.0681705
+$ mkdir -p results/extraction
+mkdir -p reports/extraction
+mkdir -p reports/post_route_sta
+$ cat > scripts/extraction.tcl <<'EOF'
+
+# MAC Accelerator - Parasitic Extraction
+
+set platform /OpenROAD-flow-scripts/flow/platforms/sky130hd
+
+set rules $platform/rcx_patterns.rules
+
+read_liberty sky130.lib
+
+read_db results/detailed_routing/mac_route.odb
+
+read_sdc constraints/constraint.sdc
+
+set_propagated_clock [all_clocks]
+
+puts "========== ROUTING COMPLETENESS =========="
+
+if {![design_is_routed -verbose]} {
+    error "Design contains unrouted nets"
+}
+
+puts "========== CHECKING EXTRACTION RULES =========="
+
+if {![file exists $rules]} {
+    error "Extraction rules file missing"
+}
+
+puts "========== DEFINING RC CORNER =========="
+
+define_process_corner -ext_model_index 0 X
+
+puts "========== EXTRACTING PARASITICS =========="
+
+if {[llength [info commands set_extraction_rules_file]] > 0} {
+
+    set_extraction_rules_file $rules
+
+    extract_parasitics
+
+} else {
+
+    extract_parasitics -ext_model_file $rules
+
+}
+
+puts "========== WRITING SPEF =========="
+
+write_spef results/extraction/mac.spef
+
+puts "========== EXTRACTION COMPLETE =========="
+
+exit
+EOF
+$ openroad -exit scripts/extraction.tcl \
+2>&1 | tee reports/extraction/extraction.log
+OpenROAD 26Q4-4490-g51b519df38
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== ROUTING COMPLETENESS ==========
+========== CHECKING EXTRACTION RULES ==========
+========== DEFINING RC CORNER ==========
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+========== EXTRACTING PARASITICS ==========
+[INFO RCX-0435] Reading extraction model file /OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation mac (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 7359 rc segments
+[INFO RCX-0439] Coupling Cap extraction mac ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 53% of 13332 wires extracted
+[INFO RCX-0442] 100% of 13332 wires extracted
+[INFO RCX-0045] Extract 1995 nets, 9354 rsegs, 9354 caps, 13785 ccs
+========== WRITING SPEF ==========
+[INFO RCX-0443] 1995 nets finished
+========== EXTRACTION COMPLETE ==========
+$ tail -40 reports/extraction/extraction.log
+OpenROAD 26Q4-4490-g51b519df38
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== ROUTING COMPLETENESS ==========
+========== CHECKING EXTRACTION RULES ==========
+========== DEFINING RC CORNER ==========
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+========== EXTRACTING PARASITICS ==========
+[INFO RCX-0435] Reading extraction model file /OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation mac (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 7359 rc segments
+[INFO RCX-0439] Coupling Cap extraction mac ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 53% of 13332 wires extracted
+[INFO RCX-0442] 100% of 13332 wires extracted
+[INFO RCX-0045] Extract 1995 nets, 9354 rsegs, 9354 caps, 13785 ccs
+========== WRITING SPEF ==========
+[INFO RCX-0443] 1995 nets finished
+========== EXTRACTION COMPLETE ==========
+$ ls -lh results/extraction/
+total 1.6M
+-rw-r--r-- 1 ubuntu ubuntu 1.6M Dec 22 20:00 mac.spef
+$ head -40 results/extraction/mac.spef
+*SPEF "ieee 1481-1999"
+*DESIGN "mac"
+*DATE "20:00:09 Tuesday December 22, 2026"
+*VENDOR "The OpenROAD Project"
+*PROGRAM "OpenROAD"
+*VERSION "26Q4-4490-g51b519df38"
+*DESIGN_FLOW "NAME_SCOPE LOCAL" "PIN_CAP NONE"
+*DIVIDER /
+*DELIMITER :
+*BUS_DELIMITER []
+*T_UNIT 1 NS
+*C_UNIT 1 PF
+*R_UNIT 1 OHM
+*L_UNIT 1 HENRY
+
+*NAME_MAP
+*1 _0000_[0]
+*2 _0000_[10]
+*3 _0000_[11]
+*4 _0000_[12]
+*5 _0000_[13]
+*6 _0000_[14]
+*7 _0000_[15]
+*8 _0000_[16]
+*9 _0000_[17]
+*10 _0000_[18]
+*11 _0000_[19]
+*12 _0000_[1]
+*13 _0000_[20]
+*14 _0000_[21]
+*15 _0000_[22]
+*16 _0000_[23]
+*17 _0000_[24]
+*18 _0000_[25]
+*19 _0000_[26]
+*20 _0000_[27]
+*21 _0000_[28]
+*22 _0000_[29]
+*23 _0000_[2]
+*24 _0000_[30]
+$ grep -c '^\*D_NET' results/extraction/mac.spef
+1995
+$ grep -E '^\*(R_UNIT|C_UNIT|T_UNIT)' \
+results/extraction/mac.spef
+*T_UNIT 1 NS
+*C_UNIT 1 PF
+*R_UNIT 1 OHM
+ubuntu@docker-desktop:/work$
+$ cat > scripts/post_route_sta.tcl <<'EOF'
+
+# MAC Accelerator - Post Route STA
+
+read_liberty sky130.lib
+
+read_db results/detailed_routing/mac_route.odb
+
+read_sdc constraints/constraint.sdc
+
+set_propagated_clock [all_clocks]
+
+puts "========== READING EXTRACTED SPEF =========="
+
+read_spef results/extraction/mac.spef
+
+puts "========== CONSTRAINT CHECK =========="
+
+check_setup
+
+puts "========== POST ROUTE SETUP =========="
+
+report_checks \
+    -path_delay max \
+    -format full_clock_expanded \
+    -fields {slew cap fanout input_pins} \
+    -digits 4
+
+puts "========== POST ROUTE HOLD =========="
+
+report_checks \
+    -path_delay min \
+    -format full_clock_expanded \
+    -fields {slew cap fanout input_pins} \
+    -digits 4
+
+puts "========== WORST SETUP SLACK =========="
+
+report_worst_slack -max
+
+puts "========== WORST HOLD SLACK =========="
+
+report_worst_slack -min
+
+puts "========== SETUP TNS =========="
+
+report_tns -max
+
+puts "========== HOLD TNS =========="
+
+report_tns -min
+
+puts "========== CLOCK SKEW =========="
+
+report_clock_skew
+
+puts "========== DESIGN AREA =========="
+
+report_design_area
+
+puts "========== POST ROUTE STA COMPLETE =========="
+
+exit
+EOF
+$ cat > scripts/post_route_sta.tcl <<'EOF'
+
+# MAC Accelerator - Post Route STA
+
+read_liberty sky130.lib
+
+read_db results/detailed_routing/mac_route.odb
+
+read_sdc constraints/constraint.sdc
+
+set_propagated_clock [all_clocks]
+
+puts "========== READING EXTRACTED SPEF =========="
+
+read_spef results/extraction/mac.spef
+
+puts "========== CONSTRAINT CHECK =========="
+
+check_setup
+
+puts "========== POST ROUTE SETUP =========="
+
+report_checks \
+    -path_delay max \
+    -format full_clock_expanded \
+    -fields {slew cap fanout input_pins} \
+    -digits 4
+
+puts "========== POST ROUTE HOLD =========="
+
+report_checks \
+    -path_delay min \
+    -format full_clock_expanded \
+    -fields {slew cap fanout input_pins} \
+    -digits 4
+
+puts "========== WORST SETUP SLACK =========="
+
+report_worst_slack -max
+
+puts "========== WORST HOLD SLACK =========="
+
+report_worst_slack -min
+
+puts "========== SETUP TNS =========="
+
+report_tns -max
+
+puts "========== HOLD TNS =========="
+
+report_tns -min
+
+puts "========== CLOCK SKEW =========="
+
+report_clock_skew
+
+puts "========== DESIGN AREA =========="
+
+report_design_area
+
+puts "========== POST ROUTE STA COMPLETE =========="
+
+exit
+EOF
+$ openroad -exit scripts/post_route_sta.tcl \
+2>&1 | tee reports/post_route_sta/post_route.log
+OpenROAD 26Q4-4490-g51b519df38
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== READING EXTRACTED SPEF ==========
+========== CONSTRAINT CHECK ==========
+========== POST ROUTE SETUP ==========
+Startpoint: b[2] (input port clocked by clk)
+Endpoint: _3818_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              2.0000    2.0000 v input external delay
+    19    0.1062    0.1000    0.0000    2.0000 v b[2] (in)
+                    0.1204    0.0102    2.0102 v _2515_/C (sky130_fd_sc_hd__and3_1)
+     6    0.0166    0.0949    0.2679    2.2781 v _2515_/X (sky130_fd_sc_hd__and3_1)
+                    0.0949    0.0003    2.2784 v _2604_/A (sky130_fd_sc_hd__nor2_1)
+     4    0.0194    0.3500    0.3176    2.5959 ^ _2604_/Y (sky130_fd_sc_hd__nor2_1)
+                    0.3500    0.0005    2.5965 ^ _2762_/A (sky130_fd_sc_hd__xor2_1)
+    41    0.1997    3.7752    2.8086    5.4051 ^ _2762_/X (sky130_fd_sc_hd__xor2_1)
+                    3.7752    0.0051    5.4102 ^ _2769_/A (sky130_fd_sc_hd__xnor2_1)
+     2    0.0074    0.4696    0.3896    5.7998 v _2769_/Y (sky130_fd_sc_hd__xnor2_1)
+                    0.4696    0.0002    5.8001 v _2771_/B (sky130_fd_sc_hd__xnor2_1)
+     2    0.0132    0.3389    0.4615    6.2616 ^ _2771_/Y (sky130_fd_sc_hd__xnor2_1)
+                    0.3389    0.0009    6.2625 ^ _2773_/B (sky130_fd_sc_hd__xor2_1)
+     2    0.0084    0.2106    0.2511    6.5135 ^ _2773_/X (sky130_fd_sc_hd__xor2_1)
+                    0.2106    0.0003    6.5138 ^ _2775_/B (sky130_fd_sc_hd__xor2_1)
+     2    0.0084    0.2104    0.2390    6.7528 ^ _2775_/X (sky130_fd_sc_hd__xor2_1)
+                    0.2104    0.0004    6.7532 ^ _2795_/A (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+     4    0.0130    0.1295    0.1967    6.9499 ^ _2795_/X (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+                    0.1295    0.0003    6.9503 ^ _2797_/A (sky130_fd_sc_hd__nand2_1)
+     1    0.0049    0.0569    0.0794    7.0297 v _2797_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.0569    0.0002    7.0298 v _2798_/B (sky130_fd_sc_hd__xor2_1)
+     2    0.0074    0.0989    0.1607    7.1905 v _2798_/X (sky130_fd_sc_hd__xor2_1)
+                    0.0989    0.0002    7.1907 v _2812_/A (sky130_fd_sc_hd__xnor2_1)
+     2    0.0081    0.2183    0.2461    7.4368 ^ _2812_/Y (sky130_fd_sc_hd__xnor2_1)
+                    0.2183    0.0002    7.4370 ^ _2813_/C (sky130_fd_sc_hd__xor3_1)
+     2    0.0067    0.0898    0.2829    7.7199 v _2813_/X (sky130_fd_sc_hd__xor3_1)
+                    0.0898    0.0002    7.7201 v _2815_/C (sky130_fd_sc_hd__nand3_1)
+     2    0.0052    0.0830    0.1113    7.8314 ^ _2815_/Y (sky130_fd_sc_hd__nand3_1)
+                    0.0830    0.0001    7.8314 ^ _2816_/B_N (sky130_fd_sc_hd__nor2b_1)
+     2    0.0077    0.1662    0.1946    8.0260 ^ _2816_/Y (sky130_fd_sc_hd__nor2b_1)
+                    0.1662    0.0001    8.0261 ^ _2822_/A3 (sky130_fd_sc_hd__a31oi_1)
+     3    0.0170    0.2510    0.2028    8.2290 v _2822_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2510    0.0009    8.2299 v _2973_/A1 (sky130_fd_sc_hd__o31ai_1)
+     3    0.0167    0.5736    0.5961    8.8259 ^ _2973_/Y (sky130_fd_sc_hd__o31ai_1)
+                    0.5736    0.0009    8.8269 ^ _3110_/A1 (sky130_fd_sc_hd__a31oi_1)
+     3    0.0126    0.2155    0.2685    9.0954 v _3110_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2155    0.0005    9.0959 v _3239_/A1 (sky130_fd_sc_hd__o311a_1)
+     3    0.0098    0.0832    0.4465    9.5424 v _3239_/X (sky130_fd_sc_hd__o311a_1)
+                    0.0832    0.0003    9.5426 v _3354_/A1 (sky130_fd_sc_hd__o21ai_0)
+     3    0.0174    0.5362    0.4671   10.0098 ^ _3354_/Y (sky130_fd_sc_hd__o21ai_0)
+                    0.5362    0.0011   10.0109 ^ _3457_/A1 (sky130_fd_sc_hd__a31oi_1)
+     3    0.0181    0.2488    0.3061   10.3170 v _3457_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.2489    0.0012   10.3182 v _3570_/A1 (sky130_fd_sc_hd__o31ai_1)
+     2    0.0104    0.3939    0.4603   10.7785 ^ _3570_/Y (sky130_fd_sc_hd__o31ai_1)
+                    0.3939    0.0003   10.7788 ^ _3574_/A2 (sky130_fd_sc_hd__a21oi_1)
+     2    0.0086    0.1148    0.1726   10.9514 v _3574_/Y (sky130_fd_sc_hd__a21oi_1)
+                    0.1148    0.0003   10.9517 v _3604_/A1 (sky130_fd_sc_hd__o21a_1)
+     2    0.0084    0.0605    0.2336   11.1853 v _3604_/X (sky130_fd_sc_hd__o21a_1)
+                    0.0605    0.0001   11.1854 v _3633_/A (sky130_fd_sc_hd__maj3_1)
+     2    0.0091    0.0972    0.3907   11.5761 v _3633_/X (sky130_fd_sc_hd__maj3_1)
+                    0.0972    0.0002   11.5763 v _3662_/A (sky130_fd_sc_hd__maj3_1)
+     2    0.0095    0.0988    0.4061   11.9824 v _3662_/X (sky130_fd_sc_hd__maj3_1)
+                    0.0988    0.0002   11.9826 v _3693_/A (sky130_fd_sc_hd__maj3_1)
+     3    0.0124    0.1121    0.4210   12.4036 v _3693_/X (sky130_fd_sc_hd__maj3_1)
+                    0.1121    0.0004   12.4040 v _3755_/A1 (sky130_fd_sc_hd__a211oi_1)
+     2    0.0054    0.2519    0.2747   12.6786 ^ _3755_/Y (sky130_fd_sc_hd__a211oi_1)
+                    0.2519    0.0002   12.6788 ^ _3775_/A2 (sky130_fd_sc_hd__o21ai_0)
+     1    0.0032    0.0715    0.1183   12.7971 v _3775_/Y (sky130_fd_sc_hd__o21ai_0)
+                    0.0715    0.0001   12.7972 v _3778_/A2 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0022    0.1453    0.1538   12.9510 ^ _3778_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.1453    0.0001   12.9510 ^ _3818_/D (sky130_fd_sc_hd__dfxtp_1)
+                                       12.9510   data arrival time
+
+                             20.0000   20.0000   clock clk (rise edge)
+                              0.0000   20.0000   clock source latency
+     1    0.0163    0.0000    0.0000   20.0000 ^ clk (in)
+                    0.0005    0.0002   20.0002 ^ clkbuf_0_clk/A (sky130_fd_sc_hd__clkbuf_8)
+     4    0.0368    0.0768    0.1368   20.1371 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                    0.0768    0.0008   20.1379 ^ clkbuf_2_3__f_clk/A (sky130_fd_sc_hd__clkbuf_8)
+    11    0.0392    0.0805    0.1666   20.3045 ^ clkbuf_2_3__f_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                    0.0807    0.0026   20.3071 ^ _3818_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                             -0.2000   20.1071   clock uncertainty
+                              0.0000   20.1071   clock reconvergence pessimism
+                             -0.0719   20.0352   library setup time
+                                       20.0352   data required time
+-------------------------------------------------------------------------------------
+                                       20.0352   data required time
+                                      -12.9510   data arrival time
+-------------------------------------------------------------------------------------
+                                        7.0841   slack (MET)
+
+
+========== POST ROUTE HOLD ==========
+Startpoint: en (input port clocked by clk)
+Endpoint: _3800_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.2000    0.2000 ^ input external delay
+     8    0.0487    0.1000    0.0000    0.2000 ^ en (in)
+                    0.1080    0.0040    0.2040 ^ _2970_/A1 (sky130_fd_sc_hd__o21ai_0)
+     1    0.0032    0.0642    0.1012    0.3052 v _2970_/Y (sky130_fd_sc_hd__o21ai_0)
+                    0.0642    0.0001    0.3054 v _2971_/B1 (sky130_fd_sc_hd__a31oi_1)
+     1    0.0023    0.0824    0.1319    0.4373 ^ _2971_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.0824    0.0001    0.4373 ^ _3800_/D (sky130_fd_sc_hd__dfxtp_1)
+                                        0.4373   data arrival time
+
+                              0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock source latency
+     1    0.0163    0.0000    0.0000    0.0000 ^ clk (in)
+                    0.0005    0.0002    0.0002 ^ clkbuf_0_clk/A (sky130_fd_sc_hd__clkbuf_8)
+     4    0.0368    0.0768    0.1368    0.1371 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                    0.0768    0.0009    0.1379 ^ clkbuf_2_0__f_clk/A (sky130_fd_sc_hd__clkbuf_8)
+    13    0.0515    0.1000    0.1818    0.3197 ^ clkbuf_2_0__f_clk/X (sky130_fd_sc_hd__clkbuf_8)
+                    0.1000    0.0021    0.3219 ^ _3800_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                              0.1000    0.4219   clock uncertainty
+                              0.0000    0.4219   clock reconvergence pessimism
+                             -0.0318    0.3901   library hold time
+                                        0.3901   data required time
+-------------------------------------------------------------------------------------
+                                        0.3901   data required time
+                                       -0.4373   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.0472   slack (MET)
+
+
+========== WORST SETUP SLACK ==========
+worst slack max 7.08
+========== WORST HOLD SLACK ==========
+worst slack min 0.05
+========== SETUP TNS ==========
+tns max 0.00
+========== HOLD TNS ==========
+tns min 0.00
+========== CLOCK SKEW ==========
+Clock clk
+   0.32 source latency _3800_/CLK ^
+  -0.31 target latency _3811_/CLK ^
+   0.20 clock uncertainty
+   0.00 CRPR
+--------------
+   0.22 setup skew
+
+========== DESIGN AREA ==========
+Design area 14344 um^2 41% utilization.
+========== POST ROUTE STA COMPLETE ==========
+$ grep -E 'Startpoint|Endpoint|slack \(|worst slack|tns |skew|Design area|ERROR|WARNING' \
+reports/post_route_sta/post_route.log
+Startpoint: b[2] (input port clocked by clk)
+Endpoint: _3818_ (rising edge-triggered flip-flop clocked by clk)
+                                        7.0841   slack (MET)
+Startpoint: en (input port clocked by clk)
+Endpoint: _3800_ (rising edge-triggered flip-flop clocked by clk)
+                                        0.0472   slack (MET)
+worst slack max 7.08
+worst slack min 0.05
+tns max 0.00
+tns min 0.00
+   0.22 setup skew
+Design area 14344 um^2 41% utilization.
+ubuntu@docker-desktop:/work$

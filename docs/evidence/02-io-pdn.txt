@@ -1,0 +1,347 @@
+$ cat > scripts/io_placement.tcl <<'EOF'
+
+# Load the technology timing library
+
+read_liberty sky130.lib
+
+# Restore the completed floorplan
+
+read_db results/floorplan/mac_floorplan.odb
+
+# Restore timing constraints
+
+read_sdc constraints/constraint.sdc
+
+puts "========== IO PIN PLACEMENT =========="
+
+# Construct ordered lists of bus pins
+
+set a_pins {}
+set b_pins {}
+set result_pins {}
+
+for {set i 0} {$i < 16} {incr i} {
+    lappend a_pins [format {a[%d]} $i]
+    lappend b_pins [format {b[%d]} $i]
+}
+
+for {set i 0} {$i < 40} {incr i} {
+    lappend result_pins [format {result[%d]} $i]
+}
+
+# Input A on the left edge
+
+set_io_pin_constraint \
+    -pin_names $a_pins \
+    -region left:* \
+    -group \
+    -order
+
+# Input B on the bottom edge
+
+set_io_pin_constraint \
+    -pin_names $b_pins \
+    -region bottom:* \
+    -group \
+    -order
+
+# Result on the right edge
+
+set_io_pin_constraint \
+    -pin_names $result_pins \
+    -region right:* \
+    -group \
+    -order
+
+# Control signals on the top edge
+
+set_io_pin_constraint \
+    -pin_names {clk rst en clear} \
+    -region top:* \
+    -group \
+    -order
+
+# Perform pin placement
+
+place_pins \
+    -hor_layers met3 \
+    -ver_layers met2 \
+    -corner_avoidance 5
+
+# Save design
+
+write_def results/io/mac_io.def
+
+write_db results/io/mac_io.odb
+
+puts "========== IO PLACEMENT COMPLETE =========="
+
+exit
+EOF
+$ openroad -exit scripts/io_placement.tcl \
+2>&1 | tee reports/io/io_placement.log
+OpenROAD 26Q4-4490-g51b519df38
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== IO PIN PLACEMENT ==========
+Found 0 macro blocks.
+[INFO PPL-0044] Pin group: [ a[0] a[1] a[2] a[3] a[4] ... ]
+[INFO PPL-0044] Pin group: [ b[0] b[1] b[2] b[3] b[4] ... ]
+[INFO PPL-0044] Pin group: [ result[0] result[1] result[2] result[3] result[4] ... ]
+[INFO PPL-0044] Pin group: [ clk rst en clear ]
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0067] Restrict pins [ clear clk en rst ] to region 0.00u-198.23u at the TOP edge.
+[INFO PPL-0067] Restrict pins [ b[0] b[10] b[11] b[12] b[13] ... ] to region 0.00u-198.23u at the BOTTOM edge.
+[INFO PPL-0067] Restrict pins [ a[0] a[10] a[11] a[12] a[13] ... ] to region 0.00u-198.23u at the LEFT edge.
+[INFO PPL-0067] Restrict pins [ result[0] result[10] result[11] result[12] result[13] ... ] to region 0.00u-198.23u at the RIGHT edge.
+[INFO PPL-0001] Number of available slots 684
+[INFO PPL-0002] Number of I/O             76
+[INFO PPL-0003] Number of I/O w/sink      76
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0006] Number of I/O Groups    4
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 9378.77 um.
+========== IO PLACEMENT COMPLETE ==========
+$ tail -30 reports/io/io_placement.log
+OpenROAD 26Q4-4490-g51b519df38
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== IO PIN PLACEMENT ==========
+Found 0 macro blocks.
+[INFO PPL-0044] Pin group: [ a[0] a[1] a[2] a[3] a[4] ... ]
+[INFO PPL-0044] Pin group: [ b[0] b[1] b[2] b[3] b[4] ... ]
+[INFO PPL-0044] Pin group: [ result[0] result[1] result[2] result[3] result[4] ... ]
+[INFO PPL-0044] Pin group: [ clk rst en clear ]
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0067] Restrict pins [ clear clk en rst ] to region 0.00u-198.23u at the TOP edge.
+[INFO PPL-0067] Restrict pins [ b[0] b[10] b[11] b[12] b[13] ... ] to region 0.00u-198.23u at the BOTTOM edge.
+[INFO PPL-0067] Restrict pins [ a[0] a[10] a[11] a[12] a[13] ... ] to region 0.00u-198.23u at the LEFT edge.
+[INFO PPL-0067] Restrict pins [ result[0] result[10] result[11] result[12] result[13] ... ] to region 0.00u-198.23u at the RIGHT edge.
+[INFO PPL-0001] Number of available slots 684
+[INFO PPL-0002] Number of I/O             76
+[INFO PPL-0003] Number of I/O w/sink      76
+[INFO PPL-0004] Number of I/O w/o sink    0
+[INFO PPL-0006] Number of I/O Groups    4
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 9378.77 um.
+========== IO PLACEMENT COMPLETE ==========
+$ grep '^PINS' results/io/mac_io.def
+PINS 76 ;
+$ grep -A 25 '^PINS' results/io/mac_io.def
+PINS 76 ;
+    - a[0] + NET a[0] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -400 -150 ) ( 400 150 )
+        + PLACED ( 400 84660 ) N ;
+    - a[10] + NET a[10] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -400 -150 ) ( 400 150 )
+        + PLACED ( 400 98260 ) N ;
+    - a[11] + NET a[11] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -400 -150 ) ( 400 150 )
+        + PLACED ( 400 99620 ) N ;
+    - a[12] + NET a[12] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -400 -150 ) ( 400 150 )
+        + PLACED ( 400 100980 ) N ;
+    - a[13] + NET a[13] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -400 -150 ) ( 400 150 )
+        + PLACED ( 400 102340 ) N ;
+    - a[14] + NET a[14] + DIRECTION INPUT + USE SIGNAL
+      + PORT
+        + LAYER met3 ( -400 -150 ) ( 400 150 )
+        + PLACED ( 400 103700 ) N ;
+    - a[15] + NET a[15] + DIRECTION INPUT + USE SIGNAL
+$ ls -lh results/io/
+total 3.1M
+-rw-r--r-- 1 ubuntu ubuntu 233K Dec 22 14:53 mac_io.def
+-rw-r--r-- 1 ubuntu ubuntu 2.9M Dec 22 14:53 mac_io.odb
+$ echo $DISPLAY
+:0
+$ openroad -gui
+OpenROAD 26Q4-4490-g51b519df38
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+$ cat /OpenROAD-flow-scripts/flow/platforms/sky130hd/pdn.tcl
+####################################
+# voltage domains
+####################################
+set_voltage_domain -name {CORE} -power {VDD} -ground {VSS}
+####################################
+# standard cell grid
+####################################
+define_pdn_grid -name {grid} -voltage_domains {CORE} -pins {met5}
+add_pdn_stripe -grid {grid} -layer {met1} -width {0.48} -pitch {5.44} -offset {0} -followpins
+add_pdn_stripe -grid {grid} -layer {met4} -width {1.600} -pitch {27.140} -offset {13.570}
+add_pdn_stripe -grid {grid} -layer {met5} -width {1.600} -pitch {27.200} -offset {13.600}
+add_pdn_connect -grid {grid} -layers {met1 met4}
+add_pdn_connect -grid {grid} -layers {met4 met5}
+####################################
+# macro grids
+####################################
+####################################
+# grid for: CORE_macro_grid_1
+####################################
+define_pdn_grid -name {CORE_macro_grid_1} -voltage_domains {CORE} -macro \
+  -orient {R0 R180 MX MY} -halo {2.0 2.0 2.0 2.0} -default -grid_over_boundary
+add_pdn_connect -grid {CORE_macro_grid_1} -layers {met4 met5}
+####################################
+# grid for: CORE_macro_grid_2
+####################################
+define_pdn_grid -name {CORE_macro_grid_2} -voltage_domains {CORE} -macro \
+  -orient {R90 R270 MXR90 MYR90} -halo {2.0 2.0 2.0 2.0} -default -grid_over_boundary
+add_pdn_connect -grid {CORE_macro_grid_2} -layers {met4 met5}
+$ cat /OpenROAD-flow-scripts/flow/platforms/sky130hd/global_connect.tcl
+# Global connections, made at floorplan right after the netlist is
+# loaded (GLOBAL_CONNECT_TCL); the PDN scripts define the grids.
+add_global_connection -net {VDD} -inst_pattern {.*} -pin_pattern {^VDD$} -power
+add_global_connection -net {VDD} -inst_pattern {.*} -pin_pattern {^VDDPE$}
+add_global_connection -net {VDD} -inst_pattern {.*} -pin_pattern {^VDDCE$}
+add_global_connection -net {VDD} -inst_pattern {.*} -pin_pattern {VPWR}
+add_global_connection -net {VDD} -inst_pattern {.*} -pin_pattern {VPB}
+add_global_connection -net {VSS} -inst_pattern {.*} -pin_pattern {^VSS$} -ground
+add_global_connection -net {VSS} -inst_pattern {.*} -pin_pattern {^VSSE$}
+add_global_connection -net {VSS} -inst_pattern {.*} -pin_pattern {VGND}
+add_global_connection -net {VSS} -inst_pattern {.*} -pin_pattern {VNB}
+$ mkdir -p results/pdn
+mkdir -p reports/pdn
+$ cat > scripts/pdn.tcl <<'EOF'
+
+# MAC Accelerator - Power Distribution Network
+
+set platform /OpenROAD-flow-scripts/flow/platforms/sky130hd
+
+# Load timing library
+read_liberty sky130.lib
+
+# Restore design after IO placement
+read_db results/io/mac_io.odb
+
+# Restore timing constraints
+read_sdc constraints/constraint.sdc
+
+puts "========== GLOBAL POWER CONNECTIONS =========="
+
+# Define global power and ground connections
+source $platform/global_connect.tcl
+
+# Apply global connection rules
+global_connect
+
+puts "========== LOADING PDN CONFIGURATION =========="
+
+# Load SKY130 power grid configuration
+source $platform/pdn.tcl
+
+puts "========== GENERATING POWER GRID =========="
+
+# Generate power rails, straps and vias
+pdngen -failed_via_report reports/pdn/failed_vias.rpt
+
+# Apply connection rules again
+global_connect
+
+puts "========== SAVING POWER GRID =========="
+
+write_def results/pdn/mac_pdn.def
+
+write_db results/pdn/mac_pdn.odb
+
+puts "========== CHECKING VDD =========="
+
+check_power_grid -net VDD \
+    -floorplanning \
+    -error_file reports/pdn/vdd_errors.rpt
+
+puts "========== CHECKING VSS =========="
+
+check_power_grid -net VSS \
+    -floorplanning \
+    -error_file reports/pdn/vss_errors.rpt
+
+puts "========== DESIGN AREA =========="
+
+report_design_area
+
+puts "========== PDN SCRIPT FINISHED =========="
+
+exit
+EOF
+$ openroad -exit scripts/pdn.tcl \
+2>&1 | tee reports/pdn/pdn.log
+OpenROAD 26Q4-4490-g51b519df38
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== GLOBAL POWER CONNECTIONS ==========
+========== LOADING PDN CONFIGURATION ==========
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_1).
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_2).
+========== GENERATING POWER GRID ==========
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0500] Runtime: 0.01s
+========== SAVING POWER GRID ==========
+========== CHECKING VDD ==========
+[INFO PSM-0040] All shapes on net VDD are connected.
+========== CHECKING VSS ==========
+[INFO PSM-0040] All shapes on net VSS are connected.
+========== DESIGN AREA ==========
+Design area 14172 um^2 40% utilization.
+========== PDN SCRIPT FINISHED ==========
+$ tail -50 reports/pdn/pdn.log
+OpenROAD 26Q4-4490-g51b519df38
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== GLOBAL POWER CONNECTIONS ==========
+========== LOADING PDN CONFIGURATION ==========
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_1).
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_2).
+========== GENERATING POWER GRID ==========
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0500] Runtime: 0.01s
+========== SAVING POWER GRID ==========
+========== CHECKING VDD ==========
+[INFO PSM-0040] All shapes on net VDD are connected.
+========== CHECKING VSS ==========
+[INFO PSM-0040] All shapes on net VSS are connected.
+========== DESIGN AREA ==========
+Design area 14172 um^2 40% utilization.
+========== PDN SCRIPT FINISHED ==========
+$ grep -Ei 'error|warning|connected|failed' \
+reports/pdn/pdn.log
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_1).
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_2).
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+$ ls -lh results/pdn/
+total 3.4M
+-rw-r--r-- 1 ubuntu ubuntu 412K Dec 22 15:21 mac_pdn.def
+-rw-r--r-- 1 ubuntu ubuntu 3.0M Dec 22 15:21 mac_pdn.odb
+$ ls -lh reports/pdn/
+total 4.0K
+-rw-r--r-- 1 ubuntu ubuntu 933 Dec 22 15:21 pdn.log
+$ grep -A 10 '^SPECIALNETS' results/pdn/mac_pdn.def
+SPECIALNETS 2 ;
+    - VDD ( PIN VDD ) ( * VPB ) ( * VPWR ) + USE POWER
+      + ROUTED met5 1600 + SHAPE STRIPE ( 5060 168640 ) ( 193200 168640 )
+      NEW met5 1600 + SHAPE STRIPE ( 5060 141440 ) ( 193200 141440 )
+      NEW met5 1600 + SHAPE STRIPE ( 5060 114240 ) ( 193200 114240 )
+      NEW met5 1600 + SHAPE STRIPE ( 5060 87040 ) ( 193200 87040 )
+      NEW met5 1600 + SHAPE STRIPE ( 5060 59840 ) ( 193200 59840 )
+      NEW met5 1600 + SHAPE STRIPE ( 5060 32640 ) ( 193200 32640 )
+      NEW met4 1600 + SHAPE STRIPE ( 167900 7920 ) ( 167900 193360 )
+      NEW met4 1600 + SHAPE STRIPE ( 140760 7920 ) ( 140760 193360 )
+      NEW met4 1600 + SHAPE STRIPE ( 113620 7920 ) ( 113620 193360 )
+$ openroad -gui
+OpenROAD 26Q4-4490-g51b519df38
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.

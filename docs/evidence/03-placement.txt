@@ -1,0 +1,314 @@
+$ mkdir -p results/global_placement
+mkdir -p reports/global_placement
+ubuntu@docker-desktop:/work$
+$ cat > scripts/global_placement.tcl <<'EOF'
+
+# MAC Accelerator - Global Placement
+
+set platform /OpenROAD-flow-scripts/flow/platforms/sky130hd
+
+# Load timing library
+read_liberty sky130.lib
+
+# Restore design after PDN generation
+read_db results/pdn/mac_pdn.odb
+
+# Restore the 50 MHz constraints
+read_sdc constraints/constraint.sdc
+
+puts "========== LOADING RC PARAMETERS =========="
+
+source $platform/setRC.tcl
+
+# Select representative signal and clock layers
+set_wire_rc -signal -layer met2
+set_wire_rc -clock -layer met3
+
+puts "========== GLOBAL PLACEMENT =========="
+
+global_placement \
+    -density 0.55 \
+    -overflow 0.10
+
+puts "========== SAVING GLOBAL PLACEMENT =========="
+
+write_def results/global_placement/mac_gp.def
+
+write_db results/global_placement/mac_gp.odb
+
+puts "========== DESIGN AREA =========="
+
+report_design_area
+
+puts "========== PARASITIC ESTIMATION =========="
+
+estimate_parasitics -placement
+
+puts "========== SETUP TIMING =========="
+
+report_checks \
+    -path_delay max \
+    -format full_clock_expanded \
+    -digits 4
+
+puts "========== HOLD TIMING =========="
+
+report_checks \
+    -path_delay min \
+    -format full_clock_expanded \
+    -digits 4
+
+puts "========== SETUP SLACK =========="
+
+report_worst_slack -max
+
+puts "========== HOLD SLACK =========="
+
+report_worst_slack -min
+
+puts "========== SETUP TNS =========="
+
+report_tns -max
+
+puts "========== HOLD TNS =========="
+
+report_tns -min
+
+puts "========== GLOBAL PLACEMENT COMPLETE =========="
+
+exit
+EOF
+$ openroad -exit scripts/global_placement.tcl \
+2>&1 | tee reports/global_placement/gp.log
+\OpenROAD 26Q4-4490-g51b519df38
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== LOADING RC PARAMETERS ==========
+========== GLOBAL PLACEMENT ==========
+[INFO GPL-0190] Using 6 of 12 threads for placement: one per core, SMT siblings idle.
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: (  5.060  5.440 ) ( 193.200 193.120 ) um
+[INFO GPL-0016] Core area:                   35310.115 um^2
+[INFO GPL-0036] Movable instances area:      14172.342 um^2
+[INFO GPL-0037] Total instances area:        14172.342 um^2
+[INFO GPL-0035] Pin density area adjust:       874.195 um^2
+[INFO GPL-0032] ---- Initialize Region: Top-level
+[INFO GPL-0006] Number of instances:              1949
+[INFO GPL-0007] Movable instances:                1949
+[INFO GPL-0008] Fixed instances:                     0
+[INFO GPL-0009] Dummy instances:                     0
+[INFO GPL-0010] Number of nets:                   1985
+[INFO GPL-0011] Number of pins:                   6575
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 198.230 198.230 ) um
+[INFO GPL-0013] Placement BBox: (  5.060  5.440 ) ( 193.200 193.120 ) um
+[INFO GPL-0014] Region name: top-level.
+[INFO GPL-0015] Region area:                 35310.115 um^2
+[INFO GPL-0017] Fixed instances area:            0.000 um^2
+[INFO GPL-0018] Movable instances area:      15046.537 um^2
+[INFO GPL-0019] Utilization:                    42.613 %
+[INFO GPL-0020] Standard cells area:         15046.537 um^2
+[INFO GPL-0021] Large instances area:            0.000 um^2
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.
+[INFO GPL-0051] Source of initial instance position counters:
+        Odb location = 0        Core center = 1949      Region center = 0
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00000129 HPWL: 30118080
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00000104 HPWL: 22770702
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00000232 HPWL: 22756262
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00000107 HPWL: 22743333
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00000226 HPWL: 22682102
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level
+[INFO GPL-0023] Placement target density:       0.5500
+[INFO GPL-0024] Movable insts average area:      7.720 um^2
+[INFO GPL-0025] Ideal bin area:                 14.037 um^2
+[INFO GPL-0026] Ideal bin count:                  2515
+[INFO GPL-0027] Total bin area:              35310.115 um^2
+[INFO GPL-0028] Bin count (X, Y):          32 ,     32
+[INFO GPL-0029] Bin size (W * H):       5.879 *  5.865 um
+[INFO GPL-0030] Number of bins:                   1024
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+---------------------------------------------------------------
+        0 |   0.9806 |  1.177347e+04 |   +0.00% |  2.27e-15 |
+       10 |   0.9423 |  1.650977e+04 |  +40.23% |  3.70e-15 |
+       20 |   0.9300 |  1.749124e+04 |   +5.94% |  6.03e-15 |
+       30 |   0.9308 |  1.730895e+04 |   -1.04% |  9.82e-15 |
+       40 |   0.9296 |  1.682381e+04 |   -2.80% |  1.60e-14 |
+       50 |   0.9337 |  1.646780e+04 |   -2.12% |  2.61e-14 |
+       60 |   0.9385 |  1.624445e+04 |   -1.36% |  4.24e-14 |
+       70 |   0.9429 |  1.603473e+04 |   -1.29% |  6.91e-14 |
+       80 |   0.9469 |  1.583547e+04 |   -1.24% |  1.13e-13 |
+       90 |   0.9471 |  1.573996e+04 |   -0.60% |  1.83e-13 |
+      100 |   0.9471 |  1.578135e+04 |   +0.26% |  2.99e-13 |
+      110 |   0.9456 |  1.587722e+04 |   +0.61% |  4.87e-13 |
+      120 |   0.9428 |  1.598000e+04 |   +0.65% |  7.93e-13 |
+      130 |   0.9399 |  1.609856e+04 |   +0.74% |  1.29e-12 |
+      140 |   0.9372 |  1.623476e+04 |   +0.85% |  2.10e-12 |
+      150 |   0.9358 |  1.638985e+04 |   +0.96% |  3.43e-12 |
+      160 |   0.9333 |  1.659394e+04 |   +1.25% |  5.58e-12 |
+      170 |   0.9239 |  1.690552e+04 |   +1.88% |  9.09e-12 |
+      180 |   0.9137 |  1.734986e+04 |   +2.63% |  1.48e-11 |
+      190 |   0.8947 |  1.798508e+04 |   +3.66% |  2.41e-11 |
+      200 |   0.8708 |  1.878833e+04 |   +4.47% |  3.93e-11 |
+      210 |   0.8427 |  1.968845e+04 |   +4.79% |  6.40e-11 |
+      220 |   0.8122 |  2.076868e+04 |   +5.49% |  1.04e-10 |
+      230 |   0.7742 |  2.189219e+04 |   +5.41% |  1.70e-10 |
+      240 |   0.7350 |  2.293387e+04 |   +4.76% |  2.76e-10 |
+      250 |   0.6889 |  2.402601e+04 |   +4.76% |  4.50e-10 |
+      260 |   0.6404 |  2.509333e+04 |   +4.44% |  7.33e-10 |
+      270 |   0.5915 |  2.608182e+04 |   +3.94% |  1.19e-09 |
+      280 |   0.5403 |  2.684729e+04 |   +2.93% |  1.95e-09 |
+      290 |   0.4807 |  2.717693e+04 |   +1.23% |  3.17e-09 |
+      300 |   0.4332 |  2.707482e+04 |   -0.38% |  5.16e-09 |
+      310 |   0.3844 |  2.705069e+04 |   -0.09% |  8.41e-09 |
+      320 |   0.3365 |  2.728780e+04 |   +0.88% |  1.36e-08 |
+      330 |   0.3052 |  2.749050e+04 |   +0.74% |  2.00e-08 |
+      340 |   0.2691 |  2.763286e+04 |   +0.52% |  2.94e-08 |
+      350 |   0.2398 |  2.793621e+04 |   +1.10% |  4.33e-08 |
+      360 |   0.2107 |  2.799533e+04 |   +0.21% |  6.38e-08 |
+      370 |   0.1870 |  2.811777e+04 |   +0.44% |  9.40e-08 |
+      380 |   0.1656 |  2.824287e+04 |   +0.44% |  1.39e-07 |
+      390 |   0.1410 |  2.827454e+04 |   +0.11% |  2.04e-07 |
+      400 |   0.1251 |  2.834733e+04 |   +0.26% |  3.01e-07 |
+      410 |   0.1102 |  2.838030e+04 |   +0.12% |  4.43e-07 |
+      417 |   0.0990 |  2.843349e+04 |          |  6.04e-07 |
+---------------------------------------------------------------
+[INFO GPL-1001] Global placement finished at iteration 417
+[INFO GPL-1002] Placed Cell Area            15046.5375
+[INFO GPL-1003] Available Free Area         35310.1152
+[INFO GPL-1004] Minimum Feasible Density        0.4300 (cell_area / free_area)
+[INFO GPL-1006]   Suggested Target Densities:
+[INFO GPL-1007]     - For 90% usage of free space: 0.4735
+[INFO GPL-1008]     - For 80% usage of free space: 0.5327
+[INFO GPL-1009]     - For 50% usage of free space: 0.8523
+[INFO GPL-1014] Final placement area: 15046.54 (+0.00%)
+[INFO GPL-1018] Final HPWL (um): 28446.35
+========== SAVING GLOBAL PLACEMENT ==========
+========== DESIGN AREA ==========
+Design area 14172 um^2 40% utilization.
+========== PARASITIC ESTIMATION ==========
+========== SETUP TIMING ==========
+Startpoint: b[2] (input port clocked by clk)
+Endpoint: _3818_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   2.0000    2.0000 v input external delay
+   0.0000    2.0000 v b[2] (in)
+   0.2671    2.2671 v _2515_/X (sky130_fd_sc_hd__and3_1)
+   0.2984    2.5654 ^ _2604_/Y (sky130_fd_sc_hd__nor2_1)
+   2.6664    5.2318 ^ _2762_/X (sky130_fd_sc_hd__xor2_1)
+   0.3922    5.6240 v _2769_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.4384    6.0624 ^ _2771_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.2498    6.3122 ^ _2773_/X (sky130_fd_sc_hd__xor2_1)
+   0.2201    6.5323 ^ _2775_/X (sky130_fd_sc_hd__xor2_1)
+   0.1878    6.7201 ^ _2795_/X (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+   0.0769    6.7970 v _2797_/Y (sky130_fd_sc_hd__nand2_1)
+   0.1594    6.9564 v _2798_/X (sky130_fd_sc_hd__xor2_1)
+   0.2407    7.1972 ^ _2812_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.2827    7.4798 v _2813_/X (sky130_fd_sc_hd__xor3_1)
+   0.1090    7.5888 ^ _2815_/Y (sky130_fd_sc_hd__nand3_1)
+   0.1927    7.7816 ^ _2816_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.1808    7.9624 v _2822_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.5478    8.5102 ^ _2973_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.2499    8.7602 v _3110_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.4450    9.2051 v _3239_/X (sky130_fd_sc_hd__o311a_1)
+   0.4582    9.6633 ^ _3354_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.2819    9.9452 v _3457_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.4425   10.3877 ^ _3570_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.1677   10.5553 v _3574_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.2313   10.7867 v _3604_/X (sky130_fd_sc_hd__o21a_1)
+   0.3886   11.1752 v _3633_/X (sky130_fd_sc_hd__maj3_1)
+   0.3975   11.5727 v _3662_/X (sky130_fd_sc_hd__maj3_1)
+   0.4123   11.9850 v _3693_/X (sky130_fd_sc_hd__maj3_1)
+   0.2667   12.2517 ^ _3755_/Y (sky130_fd_sc_hd__a211oi_1)
+   0.1130   12.3646 v _3775_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.1487   12.5133 ^ _3778_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.0001   12.5134 ^ _3818_/D (sky130_fd_sc_hd__dfxtp_1)
+            12.5134   data arrival time
+
+  20.0000   20.0000   clock clk (rise edge)
+   0.0000   20.0000   clock network delay (ideal)
+  -0.2000   19.8000   clock uncertainty
+   0.0000   19.8000   clock reconvergence pessimism
+            19.8000 ^ _3818_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.0817   19.7183   library setup time
+            19.7183   data required time
+-------------------------------------------------------------
+            19.7183   data required time
+           -12.5134   data arrival time
+-------------------------------------------------------------
+             7.2049   slack (MET)
+
+
+========== HOLD TIMING ==========
+Startpoint: _3784_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: result[5] (output port clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.0000    0.0000 ^ _3784_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.3660    0.3660 v _3784_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.0010    0.3670 v result[5] (out)
+             0.3670   data arrival time
+
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (ideal)
+   0.1000    0.1000   clock uncertainty
+   0.0000    0.1000   clock reconvergence pessimism
+   0.2000    0.3000   output external delay
+             0.3000   data required time
+-------------------------------------------------------------
+             0.3000   data required time
+            -0.3670   data arrival time
+-------------------------------------------------------------
+             0.0670   slack (MET)
+
+
+========== SETUP SLACK ==========
+worst slack max 7.20
+========== HOLD SLACK ==========
+worst slack min 0.07
+========== SETUP TNS ==========
+tns max 0.00
+========== HOLD TNS ==========
+tns min 0.00
+========== GLOBAL PLACEMENT COMPLETE ==========
+$ \grep -Ei 'overflow|hpwl|density|iteration|error|warning' \
+reports/global_placement/gp.log | tail -35
+[INFO GPL-0035] Pin density area adjust:       874.195 um^2
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.00000129 HPWL: 30118080
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00000104 HPWL: 22770702
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00000232 HPWL: 22756262
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00000107 HPWL: 22743333
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00000226 HPWL: 22682102
+[INFO GPL-0023] Placement target density:       0.5500
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group
+[INFO GPL-1001] Global placement finished at iteration 417
+[INFO GPL-1004] Minimum Feasible Density        0.4300 (cell_area / free_area)
+[INFO GPL-1018] Final HPWL (um): 28446.35
+$ grep -E 'worst slack|tns |slack \(' \
+reports/global_placement/gp.log
+             7.2049   slack (MET)
+             0.0670   slack (MET)
+worst slack max 7.20
+worst slack min 0.07
+tns max 0.00
+tns min 0.00
+$ ls -lh results/global_placement/
+total 3.5M
+-rw-r--r-- 1 ubuntu ubuntu 466K Dec 22 17:58 mac_gp.def
+-rw-r--r-- 1 ubuntu ubuntu 3.0M Dec 22 17:58 mac_gp.odb
+ubuntu@docker-desktop:/work$

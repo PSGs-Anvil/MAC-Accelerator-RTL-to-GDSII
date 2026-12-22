@@ -1,0 +1,294 @@
+$ cat > scripts/hold_repair.tcl <<'EOF'
+
+# MAC Accelerator - Post CTS Hold Repair
+
+set platform /OpenROAD-flow-scripts/flow/platforms/sky130hd
+
+read_liberty sky130.lib
+
+read_db results/cts/mac_cts.odb
+
+read_sdc constraints/constraint.sdc
+
+source $platform/setRC.tcl
+
+set_wire_rc -signal -layer met2
+set_wire_rc -clock -layer met3
+
+set_propagated_clock [all_clocks]
+
+estimate_parasitics -placement
+
+puts "========== BEFORE REPAIR =========="
+
+report_worst_slack -max
+report_worst_slack -min
+
+report_tns -max
+report_tns -min
+
+report_design_area
+
+puts "========== REPAIRING HOLD =========="
+
+repair_timing -hold -hold_margin 0.03
+
+puts "========== POWER CONNECTIONS =========="
+
+global_connect
+
+puts "========== LEGALIZING NEW BUFFERS =========="
+
+detailed_placement
+
+set violations [check_placement -verbose]
+
+if {$violations ne "" && $violations != 0} {
+    error "Placement legality failed after hold repair"
+}
+
+puts "========== RE-ESTIMATING PARASITICS =========="
+
+estimate_parasitics -placement
+
+puts "========== POST REPAIR SETUP =========="
+
+report_checks \
+    -path_delay max \
+    -format full_clock_expanded \
+    -digits 4
+
+puts "========== POST REPAIR HOLD =========="
+
+report_checks \
+    -path_delay min \
+    -format full_clock_expanded \
+    -digits 4
+
+puts "========== AFTER REPAIR =========="
+
+report_worst_slack -max
+report_worst_slack -min
+
+report_tns -max
+report_tns -min
+
+report_clock_skew
+
+report_design_area
+
+puts "========== SAVING REPAIRED DESIGN =========="
+
+write_def results/hold_repair/mac_repaired.def
+
+write_db results/hold_repair/mac_repaired.odb
+
+write_verilog results/hold_repair/mac_repaired.v
+
+puts "========== HOLD REPAIR RUN COMPLETE =========="
+
+exit
+EOF
+$ openroad -exit scripts/hold_repair.tcl \
+2>&1 | tee reports/hold_repair/repair.log
+OpenROAD 26Q4-4490-g51b519df38
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== BEFORE REPAIR ==========
+worst slack max 7.48
+worst slack min -0.11
+tns max 0.00
+tns min -3.45
+Design area 14284 um^2 40% utilization.
+========== REPAIRING HOLD ==========
+[INFO RSZ-0046] Found 39 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.108 |  -3.453 | _3809_/D
+    final |       1 |       5 |            0 |    +0.4% |   0.032 |   0.000 | _3800_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0132] Resized 1 instances.
+[INFO RSZ-0032] Inserted 5 hold buffers.
+[INFO RSZ-0506] Runtime: 0.04s
+========== POWER CONNECTIONS ==========
+========== LEGALIZING NEW BUFFERS ==========
+[INFO DPL-0006] Core area: 35310.12 um^2
+[INFO DPL-0007] Movable instances area: 14343.76 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 40.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically
+        Automatic search window extension enabled.
+        Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 1962 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 0.
+[INFO DPL-0500] Runtime: 0.01s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                  32
+total displacement         10.3 u
+average displacement        0.0 u
+max displacement            3.7 u
+original HPWL           33169.8 u
+legalized HPWL          33166.4 u
+delta HPWL                    0 %
+
+========== RE-ESTIMATING PARASITICS ==========
+========== POST REPAIR SETUP ==========
+Startpoint: b[2] (input port clocked by clk)
+Endpoint: _3818_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   2.0000    2.0000 v input external delay
+   0.0000    2.0000 v b[2] (in)
+   0.2650    2.2650 v _2515_/X (sky130_fd_sc_hd__and3_1)
+   0.3046    2.5696 ^ _2604_/Y (sky130_fd_sc_hd__nor2_1)
+   2.6812    5.2509 ^ _2762_/X (sky130_fd_sc_hd__xor2_1)
+   0.3884    5.6393 v _2769_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.4437    6.0830 ^ _2771_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.2511    6.3342 ^ _2773_/X (sky130_fd_sc_hd__xor2_1)
+   0.2257    6.5598 ^ _2775_/X (sky130_fd_sc_hd__xor2_1)
+   0.1912    6.7510 ^ _2795_/X (sky130_fd_sc_hd__lpflow_inputiso1p_1)
+   0.0774    6.8284 v _2797_/Y (sky130_fd_sc_hd__nand2_1)
+   0.1597    6.9881 v _2798_/X (sky130_fd_sc_hd__xor2_1)
+   0.2457    7.2338 ^ _2812_/Y (sky130_fd_sc_hd__xnor2_1)
+   0.2823    7.5161 v _2813_/X (sky130_fd_sc_hd__xor3_1)
+   0.1105    7.6266 ^ _2815_/Y (sky130_fd_sc_hd__nand3_1)
+   0.1939    7.8205 ^ _2816_/Y (sky130_fd_sc_hd__nor2b_1)
+   0.1851    8.0056 v _2822_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.5453    8.5509 ^ _2973_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.2537    8.8046 v _3110_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.4434    9.2480 v _3239_/X (sky130_fd_sc_hd__o311a_1)
+   0.4596    9.7076 ^ _3354_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.2841    9.9917 v _3457_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.4406   10.4323 ^ _3570_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.1692   10.6015 v _3574_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.2320   10.8335 v _3604_/X (sky130_fd_sc_hd__o21a_1)
+   0.3879   11.2213 v _3633_/X (sky130_fd_sc_hd__maj3_1)
+   0.4013   11.6227 v _3662_/X (sky130_fd_sc_hd__maj3_1)
+   0.4158   12.0384 v _3693_/X (sky130_fd_sc_hd__maj3_1)
+   0.2640   12.3025 ^ _3755_/Y (sky130_fd_sc_hd__a211oi_1)
+   0.1175   12.4199 v _3775_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.1530   12.5730 ^ _3778_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.0001   12.5730 ^ _3818_/D (sky130_fd_sc_hd__dfxtp_1)
+            12.5730   data arrival time
+
+  20.0000   20.0000   clock clk (rise edge)
+   0.0000   20.0000   clock source latency
+   0.0000   20.0000 ^ clk (in)
+   0.1485   20.1485 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1733   20.3218 ^ clkbuf_2_3__f_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.0022   20.3239 ^ _3818_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.2000   20.1239   clock uncertainty
+   0.0000   20.1239   clock reconvergence pessimism
+  -0.0704   20.0535   library setup time
+            20.0535   data required time
+-------------------------------------------------------------
+            20.0535   data required time
+           -12.5730   data arrival time
+-------------------------------------------------------------
+             7.4805   slack (MET)
+
+
+========== POST REPAIR HOLD ==========
+Startpoint: en (input port clocked by clk)
+Endpoint: _3800_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock network delay (propagated)
+   0.2000    0.2000 ^ input external delay
+   0.0000    0.2000 ^ en (in)
+   0.1021    0.3021 v _2970_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.1302    0.4323 ^ _2971_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.0001    0.4323 ^ _3800_/D (sky130_fd_sc_hd__dfxtp_1)
+             0.4323   data arrival time
+
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk (in)
+   0.1485    0.1485 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.1828    0.3313 ^ clkbuf_2_0__f_clk/X (sky130_fd_sc_hd__clkbuf_8)
+   0.0015    0.3328 ^ _3800_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.1000    0.4328   clock uncertainty
+   0.0000    0.4328   clock reconvergence pessimism
+  -0.0323    0.4005   library hold time
+             0.4005   data required time
+-------------------------------------------------------------
+             0.4005   data required time
+            -0.4323   data arrival time
+-------------------------------------------------------------
+             0.0319   slack (MET)
+
+
+========== AFTER REPAIR ==========
+worst slack max 7.48
+worst slack min 0.03
+tns max 0.00
+tns min 0.00
+Clock clk
+   0.33 source latency _3781_/CLK ^
+  -0.32 target latency _3784_/CLK ^
+   0.20 clock uncertainty
+   0.00 CRPR
+--------------
+   0.21 setup skew
+
+Design area 14344 um^2 41% utilization.
+========== SAVING REPAIRED DESIGN ==========
+========== HOLD REPAIR RUN COMPLETE ==========
+$ grep -Ei 'buffer|inserted|repaired|violations|worst slack|tns |design area|error|warning' \
+reports/hold_repair/repair.log
+worst slack max 7.48
+worst slack min -0.11
+tns max 0.00
+tns min -3.45
+Design area 14284 um^2 40% utilization.
+[INFO RSZ-0046] Found 39 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+[INFO RSZ-0032] Inserted 5 hold buffers.
+========== LEGALIZING NEW BUFFERS ==========
+Iteration | Violations |    Cells |    Sites
+worst slack max 7.48
+worst slack min 0.03
+tns max 0.00
+tns min 0.00
+Design area 14344 um^2 41% utilization.
+========== SAVING REPAIRED DESIGN ==========
+$ grep -E 'Startpoint|Endpoint|slack \(' \
+reports/hold_repair/repair.log
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+Startpoint: b[2] (input port clocked by clk)
+Endpoint: _3818_ (rising edge-triggered flip-flop clocked by clk)
+             7.4805   slack (MET)
+Startpoint: en (input port clocked by clk)
+Endpoint: _3800_ (rising edge-triggered flip-flop clocked by clk)
+             0.0319   slack (MET)
+$ ls -lh results/hold_repair/
+total 3.7M
+-rw-r--r-- 1 ubuntu ubuntu 469K Dec 22 19:17 mac_repaired.def
+-rw-r--r-- 1 ubuntu ubuntu 3.0M Dec 22 19:17 mac_repaired.odb
+-rw-r--r-- 1 ubuntu ubuntu 190K Dec 22 19:17 mac_repaired.v
+$ openroad -gui
+OpenROAD 26Q4-4490-g51b519df38
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+ubuntu@docker-desktop:/work$
