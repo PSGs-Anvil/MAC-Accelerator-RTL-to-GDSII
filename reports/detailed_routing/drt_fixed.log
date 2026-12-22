@@ -1,0 +1,428 @@
+OpenROAD 26Q4-4490-g51b519df38 
+Features included (+) or not (-): -GPU +GUI
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+========== CHECKING UNUSED CONSTANT NET ==========
+Instance pins: 0
+Top-level pins: 0
+Special wires: 0
+Regular wire: NULL
+Unused zero_ net removed
+========== CONSTANT NET CHECK COMPLETE ==========
+========== DETAILED ROUTING ==========
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+
+Units:                1000
+Number of layers:     13
+Number of macros:     441
+Number of vias:       29
+Number of viarulegen: 25
+
+[INFO DRT-0150] Reading design.
+
+Design:                   mac
+Die area:                 ( 0 0 ) ( 198230 198230 )
+Number of track patterns: 12
+Number of DEF vias:       0
+Number of components:     1962
+Number of terminals:      78
+Number of snets:          2
+Number of nets:           1995
+
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M1M2_PR
+  Layer via2
+    default via: M2M3_PR
+  Layer via3
+    default via: M3M4_PR
+  Layer via4
+    default via: M4M5_PR
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+[INFO DRT-0164] Number of unique instances = 84.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0024]   Complete FR_MASTERSLICE.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete li1.
+[INFO DRT-0024]   Complete mcon.
+[INFO DRT-0024]   Complete met1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete met2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete met3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete met4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete met5.
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] li1 shape region query size = 46257.
+[INFO DRT-0033] mcon shape region query size = 23518.
+[INFO DRT-0033] met1 shape region query size = 5269.
+[INFO DRT-0033] via shape region query size = 2275.
+[INFO DRT-0033] met2 shape region query size = 1385.
+[INFO DRT-0033] via2 shape region query size = 1820.
+[INFO DRT-0033] met3 shape region query size = 1421.
+[INFO DRT-0033] via3 shape region query size = 1820.
+[INFO DRT-0033] met4 shape region query size = 553.
+[INFO DRT-0033] via4 shape region query size = 85.
+[INFO DRT-0033] met5 shape region query size = 111.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0078]   Complete 661 pins.
+[INFO DRT-0081]   Complete 84 unique inst patterns.
+[INFO DRT-0084]   Complete 1130 groups.
+#scanned instances     = 1962
+#unique  instances     = 84
+#stdCellGenAp          = 2369
+#stdCellValidPlanarAp  = 0
+#stdCellValidViaAp     = 1940
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 6522
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:18, elapsed time = 00:00:01, memory = 130.05 (MB), peak = 129.30 (MB)
+
+[INFO DRT-0157] Number of guides:     12272
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 28 STEP 6900 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 28 STEP 6900 ;
+[INFO DRT-0028]   Complete FR_MASTERSLICE.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete li1.
+[INFO DRT-0028]   Complete mcon.
+[INFO DRT-0028]   Complete met1.
+[INFO DRT-0028]   Complete via.
+[INFO DRT-0028]   Complete met2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete met3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete met4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete met5.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete FR_MASTERSLICE (guide).
+[INFO DRT-0035]   Complete Fr_VIA (guide).
+[INFO DRT-0035]   Complete li1 (guide).
+[INFO DRT-0035]   Complete mcon (guide).
+[INFO DRT-0035]   Complete met1 (guide).
+[INFO DRT-0035]   Complete via (guide).
+[INFO DRT-0035]   Complete met2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete met3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete met4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete met5 (guide).
+[INFO DRT-0036] FR_MASTERSLICE guide region query size = 0.
+[INFO DRT-0036] FR_VIA guide region query size = 0.
+[INFO DRT-0036] li1 guide region query size = 4697.
+[INFO DRT-0036] mcon guide region query size = 0.
+[INFO DRT-0036] met1 guide region query size = 3597.
+[INFO DRT-0036] via guide region query size = 0.
+[INFO DRT-0036] met2 guide region query size = 1622.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] met3 guide region query size = 114.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] met4 guide region query size = 30.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] met5 guide region query size = 0.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 134.88 (MB), peak = 133.98 (MB)
+[INFO DRT-0245] skipped writing guide updates to database.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 6349 vertical wires in 1 frboxes and 3711 horizontal wires in 1 frboxes.
+[INFO DRT-0186] Done with 602 vertical wires in 1 frboxes and 1052 horizontal wires in 1 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 151.54 (MB), peak = 150.62 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 151.60 (MB), peak = 150.74 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:00:00, memory = 254.36 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:00:01, memory = 198.67 (MB).
+    Completing 30% with 130 violations.
+    elapsed time = 00:00:01, memory = 249.41 (MB).
+    Completing 40% with 130 violations.
+    elapsed time = 00:00:02, memory = 249.87 (MB).
+    Completing 50% with 130 violations.
+    elapsed time = 00:00:02, memory = 249.87 (MB).
+    Completing 60% with 243 violations.
+    elapsed time = 00:00:03, memory = 290.60 (MB).
+    Completing 70% with 243 violations.
+    elapsed time = 00:00:03, memory = 274.05 (MB).
+    Completing 80% with 408 violations.
+    elapsed time = 00:00:04, memory = 346.88 (MB).
+    Completing 90% with 408 violations.
+    elapsed time = 00:00:04, memory = 338.88 (MB).
+    Completing 100% with 573 violations.
+    elapsed time = 00:00:04, memory = 308.88 (MB).
+[INFO DRT-0199]   Number of violations = 641.
+Viol/Layer         li1   mcon   met1   met2   met3
+Cut Spacing          0      4      0      0      0
+Metal Spacing        0      0    127     22      2
+Recheck              1      0     48     18      1
+Short                0      0    398     20      0
+[INFO DRT-0267] cpu time = 00:00:12, elapsed time = 00:00:04, memory = 338.80 (MB), peak = 492.81 (MB)
+Total wire length = 40027 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 20480 um.
+Total wire length on LAYER met2 = 17372 um.
+Total wire length on LAYER met3 = 1601 um.
+Total wire length on LAYER met4 = 573 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 12942.
+Up-via summary (total 12942):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1     6643
+           met1     6101
+           met2      147
+           met3       51
+           met4        0
+------------------------
+               12942
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 641 violations.
+    elapsed time = 00:00:00, memory = 342.16 (MB).
+    Completing 20% with 641 violations.
+    elapsed time = 00:00:00, memory = 342.28 (MB).
+    Completing 30% with 641 violations.
+    elapsed time = 00:00:00, memory = 342.42 (MB).
+    Completing 40% with 641 violations.
+    elapsed time = 00:00:01, memory = 343.42 (MB).
+    Completing 50% with 641 violations.
+    elapsed time = 00:00:01, memory = 343.42 (MB).
+    Completing 60% with 641 violations.
+    elapsed time = 00:00:02, memory = 343.42 (MB).
+    Completing 70% with 588 violations.
+    elapsed time = 00:00:02, memory = 343.43 (MB).
+    Completing 80% with 588 violations.
+    elapsed time = 00:00:03, memory = 344.43 (MB).
+    Completing 90% with 474 violations.
+    elapsed time = 00:00:04, memory = 369.48 (MB).
+    Completing 100% with 342 violations.
+    elapsed time = 00:00:04, memory = 327.48 (MB).
+[INFO DRT-0199]   Number of violations = 342.
+Viol/Layer        mcon   met1   met2
+Cut Spacing          1      0      0
+Metal Spacing        0     90      9
+Recheck              0      0      1
+Short                0    234      7
+[INFO DRT-0267] cpu time = 00:00:11, elapsed time = 00:00:04, memory = 366.99 (MB), peak = 509.24 (MB)
+Total wire length = 39727 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 20295 um.
+Total wire length on LAYER met2 = 17267 um.
+Total wire length on LAYER met3 = 1638 um.
+Total wire length on LAYER met4 = 525 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 12833.
+Up-via summary (total 12833):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1     6623
+           met1     6016
+           met2      149
+           met3       45
+           met4        0
+------------------------
+               12833
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 342 violations.
+    elapsed time = 00:00:00, memory = 366.99 (MB).
+    Completing 20% with 342 violations.
+    elapsed time = 00:00:00, memory = 367.00 (MB).
+    Completing 30% with 342 violations.
+    elapsed time = 00:00:00, memory = 367.00 (MB).
+    Completing 40% with 318 violations.
+    elapsed time = 00:00:01, memory = 367.00 (MB).
+    Completing 50% with 318 violations.
+    elapsed time = 00:00:01, memory = 367.52 (MB).
+    Completing 60% with 318 violations.
+    elapsed time = 00:00:02, memory = 367.52 (MB).
+    Completing 70% with 328 violations.
+    elapsed time = 00:00:02, memory = 367.54 (MB).
+    Completing 80% with 328 violations.
+    elapsed time = 00:00:02, memory = 367.54 (MB).
+    Completing 90% with 301 violations.
+    elapsed time = 00:00:03, memory = 367.54 (MB).
+    Completing 100% with 305 violations.
+    elapsed time = 00:00:04, memory = 341.54 (MB).
+[INFO DRT-0199]   Number of violations = 305.
+Viol/Layer        mcon   met1    via   met2
+Cut Spacing          3      0      1      0
+Metal Spacing        0     57      0     12
+Short                0    231      0      1
+[INFO DRT-0267] cpu time = 00:00:10, elapsed time = 00:00:04, memory = 341.90 (MB), peak = 509.24 (MB)
+Total wire length = 39690 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 20245 um.
+Total wire length on LAYER met2 = 17234 um.
+Total wire length on LAYER met3 = 1646 um.
+Total wire length on LAYER met4 = 564 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 12813.
+Up-via summary (total 12813):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1     6628
+           met1     5982
+           met2      156
+           met3       47
+           met4        0
+------------------------
+               12813
+
+
+[INFO DRT-0195] Start 3rd optimization iteration.
+    Completing 10% with 305 violations.
+    elapsed time = 00:00:01, memory = 351.49 (MB).
+    Completing 20% with 305 violations.
+    elapsed time = 00:00:01, memory = 337.90 (MB).
+    Completing 30% with 233 violations.
+    elapsed time = 00:00:01, memory = 339.00 (MB).
+    Completing 40% with 233 violations.
+    elapsed time = 00:00:02, memory = 341.61 (MB).
+    Completing 50% with 233 violations.
+    elapsed time = 00:00:02, memory = 341.61 (MB).
+    Completing 60% with 160 violations.
+    elapsed time = 00:00:02, memory = 341.79 (MB).
+    Completing 70% with 160 violations.
+    elapsed time = 00:00:02, memory = 341.90 (MB).
+    Completing 80% with 80 violations.
+    elapsed time = 00:00:02, memory = 341.90 (MB).
+    Completing 90% with 80 violations.
+    elapsed time = 00:00:03, memory = 341.90 (MB).
+    Completing 100% with 23 violations.
+    elapsed time = 00:00:03, memory = 341.90 (MB).
+[INFO DRT-0199]   Number of violations = 23.
+Viol/Layer        met1
+Metal Spacing       10
+Short               13
+[INFO DRT-0267] cpu time = 00:00:08, elapsed time = 00:00:03, memory = 345.69 (MB), peak = 509.24 (MB)
+Total wire length = 39692 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 19739 um.
+Total wire length on LAYER met2 = 17275 um.
+Total wire length on LAYER met3 = 2130 um.
+Total wire length on LAYER met4 = 546 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 12949.
+Up-via summary (total 12949):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1     6626
+           met1     6032
+           met2      247
+           met3       44
+           met4        0
+------------------------
+               12949
+
+
+[INFO DRT-0195] Start 4th guides tiles iteration.
+    Completing 10% with 23 violations.
+    elapsed time = 00:00:00, memory = 345.69 (MB).
+    Completing 20% with 23 violations.
+    elapsed time = 00:00:00, memory = 345.69 (MB).
+    Completing 30% with 23 violations.
+    elapsed time = 00:00:00, memory = 345.69 (MB).
+    Completing 50% with 1 violations.
+    elapsed time = 00:00:00, memory = 345.69 (MB).
+    Completing 60% with 1 violations.
+    elapsed time = 00:00:00, memory = 345.69 (MB).
+    Completing 70% with 1 violations.
+    elapsed time = 00:00:00, memory = 345.69 (MB).
+    Completing 80% with 1 violations.
+    elapsed time = 00:00:00, memory = 345.69 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:00, memory = 345.69 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 503.93 (MB), peak = 509.24 (MB)
+Total wire length = 39704 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 19726 um.
+Total wire length on LAYER met2 = 17279 um.
+Total wire length on LAYER met3 = 2152 um.
+Total wire length on LAYER met4 = 546 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 12960.
+Up-via summary (total 12960):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1     6626
+           met1     6036
+           met2      254
+           met3       44
+           met4        0
+------------------------
+               12960
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 39704 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 19726 um.
+Total wire length on LAYER met2 = 17279 um.
+Total wire length on LAYER met3 = 2152 um.
+Total wire length on LAYER met4 = 546 um.
+Total wire length on LAYER met5 = 0 um.
+Total number of vias = 12960.
+Up-via summary (total 12960):
+
+------------------------
+ FR_MASTERSLICE        0
+            li1     6626
+           met1     6036
+           met2      254
+           met3       44
+           met4        0
+------------------------
+               12960
+
+
+[INFO DRT-0267] cpu time = 00:00:42, elapsed time = 00:00:17, memory = 503.99 (MB), peak = 509.24 (MB)
+
+[INFO DRT-0180] Post processing.
+[INFO DRT-0501] Runtime: 19.94s
+========== SAVING ROUTED DESIGN ==========
+========== WIRELENGTH REPORT ==========
+[INFO GRT-0279] Detailed route wire length by layer:
+Layer    Wire length  Percentage
+--------------------------------
+met1    19726.18um    49%
+met2    17278.20um    43%
+met3     2143.61um     5%
+met4      546.28um     1%
+--------------------------------
+========== DESIGN AREA ==========
+Design area 14344 um^2 41% utilization.
+========== PLACEMENT CHECK ==========
+========== DETAILED ROUTING RUN COMPLETE ==========
