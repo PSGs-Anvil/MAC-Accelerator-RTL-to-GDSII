@@ -1,0 +1,35 @@
+# Read the MAC design
+
+read_verilog rtl/mac.v
+
+# Check the design hierarchy
+
+hierarchy -check -top mac
+
+# Generic synthesis without ABC mapping
+
+synth -top mac -noabc
+
+# Map flip-flops to SKY130 cells
+
+dfflibmap -liberty ../OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Map combinational logic to SKY130 cells
+
+abc -liberty ../OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Remove unused logic
+
+clean
+
+# Generate technology-specific statistics
+
+stat -liberty ../OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+
+# Save mapped netlist
+
+write_verilog -noattr -noexpr reports/mac_sky130.v
+
+# Save JSON representation
+
+write_json reports/mac_sky130.json
